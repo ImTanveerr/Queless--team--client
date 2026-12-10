@@ -20,6 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { useHydrated } from "@/hooks/useHydrated"
 import { useServerManagedDataTable } from "@/hooks/useServerManagedDataTable"
 import {
   serverManagedFilter,
@@ -239,7 +240,11 @@ const DoctorsList = ({
     }
   }, [filterValues])
 
-  const isBusy = isLoading || isFetching || isRouteRefreshPending
+  // If the server couldn't prefetch the doctors (e.g. the API was restarting), the browser starts
+  // fetching on its first render while the server HTML was rendered idle. Only show the busy
+  // state after hydration so both renders match.
+  const hydrated = useHydrated()
+  const isBusy = hydrated && (isLoading || isFetching || isRouteRefreshPending)
 
   const total = meta?.total ?? doctors.length
 
