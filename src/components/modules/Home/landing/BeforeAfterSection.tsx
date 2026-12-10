@@ -42,7 +42,7 @@ const BeforeAfterSection = () => (
   <section className="bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-24" aria-labelledby="before-after-heading">
     <div className="mx-auto max-w-6xl">
       <div className="max-w-2xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-600">Why {BRAND.name}</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-700">Why {BRAND.name}</p>
         <h2 id="before-after-heading" className="mt-3 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
           Same doctor.
           <br />
@@ -67,7 +67,7 @@ const BeforeAfterSection = () => (
           <Timeline steps={NEW_WAY} tone="new" />
         </div>
       </div>
-      <p className="mt-4 text-xs text-slate-400">An example evening. Your expected time depends on your serial and the doctor&apos;s minutes per patient.</p>
+      <p className="mt-4 text-xs text-slate-500">An example evening. Your expected time depends on your serial and the doctor&apos;s minutes per patient.</p>
     </div>
   </section>
 )

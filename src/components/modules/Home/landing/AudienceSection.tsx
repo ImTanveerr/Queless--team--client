@@ -17,7 +17,7 @@ const DOCTOR_POINTS = [
 const AudienceSection = () => (
   <section className="bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-24" aria-label="For patients and doctors">
     <div className="mx-auto grid max-w-6xl gap-5 lg:grid-cols-2">
-      <div className="flex flex-col rounded-[2rem] bg-teal-600 p-6 text-white sm:p-10">
+      <div className="flex flex-col rounded-[2rem] bg-teal-700 p-6 text-white sm:p-10">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-100">For patients</p>
         <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Your time is worth more than a waiting room.</h2>
         <ul className="mt-8 space-y-4">

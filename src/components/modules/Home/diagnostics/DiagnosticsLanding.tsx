@@ -61,7 +61,7 @@ const DiagnosticsLanding = ({ tests }: { tests: IPublicDiagnosticTest[] | null }
     {/* How it works */}
     <section className="bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-24" aria-labelledby="dx-steps">
       <div className="mx-auto max-w-6xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-600">Diagnostics · How it works</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-700">Diagnostics · How it works</p>
         <h1 id="dx-steps" className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
           Lab tests, from prescription to report
         </h1>
@@ -74,7 +74,7 @@ const DiagnosticsLanding = ({ tests }: { tests: IPublicDiagnosticTest[] | null }
               <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-600 text-white">
                 <Icon className="h-5 w-5" />
               </span>
-              <h3 className="relative mt-5 font-semibold text-slate-900">{title}</h3>
+              <h2 className="relative mt-5 font-semibold text-slate-900">{title}</h2>
               <p className="relative mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
             </li>
           ))}
@@ -87,7 +87,7 @@ const DiagnosticsLanding = ({ tests }: { tests: IPublicDiagnosticTest[] | null }
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-600">Tests &amp; scans</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-700">Tests &amp; scans</p>
             <h2 id="dx-catalog" className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">What we test</h2>
           </div>
           <p className="inline-flex max-w-sm items-start gap-2 rounded-2xl bg-white px-4 py-3 text-sm text-slate-600 ring-1 ring-slate-200">
@@ -115,7 +115,7 @@ const DiagnosticsLanding = ({ tests }: { tests: IPublicDiagnosticTest[] | null }
     <section className="bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-24" aria-labelledby="dx-prep">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-600">Before you go</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-700">Before you go</p>
           <h2 id="dx-prep" className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Get it right the first time</h2>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {TIPS.map(({ icon: Icon, title, text }) => (
@@ -128,7 +128,7 @@ const DiagnosticsLanding = ({ tests }: { tests: IPublicDiagnosticTest[] | null }
           </ul>
         </div>
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-600">Questions</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-700">Questions</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Good to know</h2>
           <div className="mt-8 divide-y divide-slate-200 rounded-3xl bg-white ring-1 ring-slate-200">
             {FAQ.map(({ q, a }) => (

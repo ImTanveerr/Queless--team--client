@@ -39,7 +39,7 @@ const ReviewsAndFaq = ({ reviews, reviewCount, averageRating, bookingWindowDays 
     <div className={reviews.length ? "mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.1fr]" : "mx-auto max-w-3xl"}>
       {reviews.length > 0 && (
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-600">Patient stories</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-700">Patient stories</p>
           <h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-900">
             {averageRating !== null ? `${averageRating.toFixed(1)} out of 5` : "What patients say"}
           </h2>
@@ -68,7 +68,7 @@ const ReviewsAndFaq = ({ reviews, reviewCount, averageRating, bookingWindowDays 
       )}
 
       <div>
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-600">Questions</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-700">Questions</p>
         <h2 id="faq-heading" className="mt-3 text-4xl font-bold tracking-tight text-slate-900">Good to know</h2>
         <div className="mt-8 divide-y divide-slate-200 rounded-3xl bg-white ring-1 ring-slate-200">
           {buildFaqs(bookingWindowDays).map((item) => (

@@ -49,6 +49,7 @@ const DataTableSearch = ({
         value={value}
         onChange={(event) => setValue(event.target.value)}
         placeholder={placeholder}
+        aria-label={placeholder || "Search"}
         className="h-9 pr-9 pl-9"
         disabled={isLoading}
       />

@@ -69,11 +69,11 @@ const DoctorCard = ({ doctor }: { doctor: IDoctor }) => {
 
       {/* chamber schedule */}
       <div className="mt-5 rounded-2xl bg-slate-50 p-4">
-        <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-400">Chamber hours</p>
+        <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-500">Chamber hours</p>
         {slots.length > 0 ? (
           <ChamberHours slots={slots} maxRows={2} />
         ) : (
-          <p className="text-sm text-slate-400">Hours not published yet</p>
+          <p className="text-sm text-slate-500">Hours not published yet</p>
         )}
       </div>
 
@@ -90,7 +90,7 @@ const DoctorCard = ({ doctor }: { doctor: IDoctor }) => {
           className={cn(
             "flex shrink-0 items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold transition-colors",
             slots.length > 0
-              ? "bg-teal-600 text-white group-hover:bg-teal-700"
+              ? "bg-teal-700 text-white group-hover:bg-teal-800"
               : "bg-slate-100 text-slate-700 group-hover:bg-slate-200",
           )}
         >
@@ -131,11 +131,11 @@ const DoctorsShowcase = ({ specialties, doctors, doctorCount }: DoctorsShowcaseP
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-600">Find your doctor</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-700">Find your doctor</p>
             <h2 id="doctors-heading" className="mt-3 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
               Know when they sit.
               <br />
-              <span className="text-slate-400">Book your serial.</span>
+              <span className="text-slate-500">Book your serial.</span>
             </h2>
           </div>
           <Link
@@ -160,7 +160,7 @@ const DoctorsShowcase = ({ specialties, doctors, doctorCount }: DoctorsShowcaseP
                   className={cn(
                     "flex items-center gap-2 rounded-full py-1.5 text-sm font-medium ring-1 transition-colors",
                     chip.icon ? "pl-1.5 pr-4" : "px-4",
-                    active ? "bg-teal-600 text-white ring-teal-600" : "bg-white text-slate-700 ring-slate-200 hover:ring-teal-400",
+                    active ? "bg-teal-700 text-white ring-teal-700" : "bg-white text-slate-700 ring-slate-200 hover:ring-teal-400",
                   )}
                 >
                   {chip.icon && (

@@ -228,6 +228,7 @@ const DataTablePagination = <TData,>({
               type="number"
               min={1}
               className="h-9 w-24"
+              aria-label="Rows per page"
               value={customPageSize}
               onChange={(event) => setCustomPageSize(event.target.value)}
               onKeyDown={(event) => {

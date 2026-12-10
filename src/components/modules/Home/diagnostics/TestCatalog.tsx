@@ -74,11 +74,11 @@ const TestCatalog = ({ tests }: { tests: IPublicDiagnosticTest[] }) => {
                 onClick={() => setCategory(name)}
                 className={cn(
                   "flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium ring-1 transition-colors",
-                  active ? "bg-teal-600 text-white ring-teal-600" : "bg-white text-slate-700 ring-slate-200 hover:bg-slate-50",
+                  active ? "bg-teal-700 text-white ring-teal-700" : "bg-white text-slate-700 ring-slate-200 hover:bg-slate-50",
                 )}
               >
                 {name}
-                <span className={cn("text-xs tabular-nums", active ? "text-teal-100" : "text-slate-400")}>{count}</span>
+                <span className={cn("text-xs tabular-nums", active ? "text-teal-100" : "text-slate-500")}>{count}</span>
               </button>
             )
           })}
@@ -110,7 +110,7 @@ const TestCatalog = ({ tests }: { tests: IPublicDiagnosticTest[] }) => {
                       {test.preparation}
                     </span>
                   ) : (
-                    <span className="text-xs text-slate-400">No preparation needed</span>
+                    <span className="text-xs text-slate-500">No preparation needed</span>
                   )}
                   <span className="shrink-0 text-lg font-bold tabular-nums text-slate-900">{formatCurrency(test.price)}</span>
                 </div>
