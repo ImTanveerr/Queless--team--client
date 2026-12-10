@@ -134,7 +134,7 @@ const AdminsTable = ({ currentUserEmail, isSuperAdmin }: AdminsTableProps) => {
         />
       )}
 
-      <AdminFormDialog open={createOpen} onOpenChange={setCreateOpen} />
+      <AdminFormDialog open={createOpen} onOpenChange={setCreateOpen} canCreateSuperAdmin={isSuperAdmin} />
       <AdminFormDialog open={isEditModalOpen} onOpenChange={onEditOpenChange} admin={editingItem} />
 
       <ConfirmActionDialog

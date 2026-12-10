@@ -44,11 +44,13 @@ interface AdminFormDialogProps {
   onOpenChange: (open: boolean) => void
   /** When set, the dialog edits this admin; otherwise it creates a new one. */
   admin?: IAdmin | null
+  /** Show the "Super admin" role option (signed-in super admins only). */
+  canCreateSuperAdmin?: boolean
 }
 
 const emptyValues = { name: "", email: "", password: "", contactNumber: "", role: "ADMIN" as "ADMIN" | "SUPER_ADMIN" }
 
-const AdminFormDialog = ({ open, onOpenChange, admin }: AdminFormDialogProps) => {
+const AdminFormDialog = ({ open, onOpenChange, admin, canCreateSuperAdmin = false }: AdminFormDialogProps) => {
   const isEdit = !!admin
   const queryClient = useQueryClient()
   const [values, setValues] = useState(emptyValues)
@@ -161,7 +163,8 @@ const AdminFormDialog = ({ open, onOpenChange, admin }: AdminFormDialogProps) =>
             placeholder="01XXXXXXXXX"
           />
 
-          {!isEdit && (
+          {/* Only a super admin may create another super admin (the API enforces this too). */}
+          {!isEdit && canCreateSuperAdmin && (
             <div className="space-y-1.5">
               <Label htmlFor="admin-role">Role</Label>
               <Select
