@@ -1,4 +1,5 @@
 import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { BRAND } from "@/lib/brand";
 import QueryProviders from "@/providers/QueryProvider";
 import type { Metadata } from "next";
@@ -31,7 +32,8 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <QueryProviders>
-          {children}
+          {/* One provider for the whole app, so any page can use <Tooltip>. */}
+          <TooltipProvider>{children}</TooltipProvider>
           <Toaster position="top-right" richColors />
         </QueryProviders>
       </body>
