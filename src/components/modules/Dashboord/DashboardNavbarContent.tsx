@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation"
 import { useState } from "react"
 import DashboardMobileSidebar from "./DashboardMobileSidebar"
 import NotificationBell from "@/components/shared/NotificationBell"
+import ThemeToggle from "@/components/shared/ThemeToggle"
 import UserDropdown from "./UserDropdown"
 
 interface DashboardNavbarProps {
@@ -61,6 +62,7 @@ const DashboardNavbarContent = ({ dashboardHome, navItems, userInfo }: Dashboard
           <ExternalLink className="h-3.5 w-3.5" />
         </Link>
       </Button>
+      <ThemeToggle />
       <NotificationBell />
       <UserDropdown userInfo={userInfo} />
     </header>

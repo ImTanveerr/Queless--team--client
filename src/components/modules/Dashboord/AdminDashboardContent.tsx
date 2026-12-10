@@ -71,7 +71,7 @@ const AdminDashboardContent = ({ greeting, dateLabel, name }: Props) => {
             <Button asChild>
               <Link href="/admin/dashboard/appointments-management">Appointments</Link>
             </Button>
-            <Button asChild variant="outline" className="bg-white">
+            <Button asChild variant="outline" className="bg-background">
               <Link href="/admin/dashboard/schedules-management">Office hours</Link>
             </Button>
           </>
@@ -117,7 +117,7 @@ const AdminDashboardContent = ({ greeting, dateLabel, name }: Props) => {
             {people.map(({ label, value, icon: Icon, href, hint }) => {
               const row = (
                 <>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300">
                     <Icon className="h-4 w-4" />
                   </span>
                   <span className="min-w-0 flex-1">

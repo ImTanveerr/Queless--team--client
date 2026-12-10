@@ -91,7 +91,7 @@ const ProfilePhotoEditor = ({ name, photoUrl }: ProfilePhotoEditorProps) => {
       >
         <Avatar className="h-24 w-24 shadow-md ring-4 ring-card sm:h-32 sm:w-32">
           <AvatarImage src={shown} alt="" className="object-cover" />
-          <AvatarFallback className="bg-teal-100 text-3xl font-semibold text-teal-700">{initials(name)}</AvatarFallback>
+          <AvatarFallback className="bg-teal-100 text-3xl font-semibold text-teal-700 dark:bg-teal-950 dark:text-teal-300">{initials(name)}</AvatarFallback>
         </Avatar>
         <span
           className={cn(

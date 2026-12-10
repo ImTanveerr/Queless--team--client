@@ -198,7 +198,7 @@ export const PatientDashboardContent = ({ greeting, dateLabel, name }: Props) =>
       {data.unpaidCount > 0 && (
         <Link
           href="/dashboard/my-appointments"
-          className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 transition-colors hover:bg-amber-100"
+          className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 transition-colors hover:bg-amber-100 dark:bg-amber-950 dark:text-amber-200 dark:border-amber-900 dark:hover:bg-amber-900"
         >
           <AlertCircle className="h-5 w-5 shrink-0 text-amber-600" />
           <span className="flex-1">
@@ -281,7 +281,7 @@ export const PatientDashboardContent = ({ greeting, dateLabel, name }: Props) =>
               <ul className="space-y-3">
                 {data.recentPrescriptions.map((rx) => (
                   <li key={rx.id} className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-700">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300">
                       <FileText className="h-4 w-4" />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -308,7 +308,7 @@ export const PatientDashboardContent = ({ greeting, dateLabel, name }: Props) =>
           <Panel title="Health record">
             {data.hasHealthData ? (
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                   <HeartPulse className="h-4 w-4" />
                 </span>
                 <p className="flex-1 text-sm text-muted-foreground">Your health data is shared with the doctors you visit.</p>
