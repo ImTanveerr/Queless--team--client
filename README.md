@@ -38,11 +38,14 @@ The project is split into two apps that run side by side:
 - Pay by card (Stripe Checkout) right away, or book now and pay later (unpaid bookings are released automatically).
 - My appointments, prescriptions (PDF), reviews, health record and medical report uploads.
 - Notification bell: booking result, payment received or failed, refunds, cancellations, "your turn is near" reminders, new prescriptions.
+- Live position on today's appointments ("Now serving #05 · 2 ahead of you"), and an "almost your turn" alert in the app and, if the backend has texting set up, by SMS or WhatsApp.
+- Diagnostics: see prescribed tests with prices and lab status, pay online, open reports.
 
 **Doctors**
 - Weekly schedule editor (sessions inside the clinic's office hours).
 - Live patient queue per day: start, complete or cancel visits, then write a structured prescription (medicines, tests, advice). It is emailed to the patient as a PDF.
 - Dashboard with today's queue, ratings and booking trends.
+- Waiting-room screen (`/queue/<doctorId>`, opened from Patient Queue): a full-screen, live "now serving / next in line" board for a TV or tablet. Public, shows serial numbers only.
 
 **Admins / super admin**
 - Dashboard with today's visits, revenue, bookings chart and status breakdown.
@@ -317,7 +320,7 @@ The backend runs these automatically while it's up (`src/app.ts`):
 | Schedule | Job |
 | --- | --- |
 | Every 25 minutes | Cancel unpaid bookings that ran out of time and free their serials. |
-| Every 5 minutes | Send due reminders ("visit today", "your turn is near", doctors' "session starts soon"). |
+| Every 5 minutes | Send due reminders ("visit today", "your turn is near", doctors' "session starts soon"). With `SMS_PROVIDER` set in the backend, patients also get them by text. |
 | Daily at 03:30 | Delete read notifications older than 90 days. |
 
 All times are handled in clinic time (Asia/Dhaka).
