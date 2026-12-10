@@ -11,14 +11,18 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
+import { formatCurrency } from "@/lib/format"
 import { cn } from "@/lib/utils"
+import { getDiagnosticTests } from "@/services/diagnostic.services"
 import { createPrescriptionAction, updatePrescriptionAction } from "@/services/medical.services"
+import { type IDiagnosticTest } from "@/types/diagnostic.types"
 import { type IPrescription, type IPrescriptionMedicine, type IPrescriptionTest, type MealTiming } from "@/types/medical.types"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { format } from "date-fns"
-import { FlaskConical, Loader2, Pill, Plus, Trash2 } from "lucide-react"
+import { AlertTriangle, FlaskConical, Loader2, Pill, Plus, Trash2 } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
+import DiagnosticTestPicker from "./DiagnosticTestPicker"
 
 interface PrescriptionFormDialogProps {
   open: boolean
@@ -31,7 +35,8 @@ interface PrescriptionFormDialogProps {
 }
 
 type MedicineDraft = { key: number; name: string; dosage: string; morning: boolean; noon: boolean; night: boolean; mealTiming: MealTiming; duration: string; notes: string }
-type TestDraft = { key: number; name: string; notes: string }
+/** A test on the prescription. `diagnosticTestId` is null for older free-text tests, which must be re-picked. */
+type TestDraft = { key: number; diagnosticTestId: string | null; name: string; price: number | null; preparation: string | null; notes: string }
 
 let nextKey = 1
 const newMedicine = (from?: IPrescriptionMedicine): MedicineDraft => ({
@@ -45,14 +50,24 @@ const newMedicine = (from?: IPrescriptionMedicine): MedicineDraft => ({
   duration: from?.duration ?? "",
   notes: from?.notes ?? "",
 })
-const newTest = (from?: IPrescriptionTest): TestDraft => ({ key: nextKey++, name: from?.name ?? "", notes: from?.notes ?? "" })
+const testFromPrescription = (from: IPrescriptionTest): TestDraft => ({
+  key: nextKey++,
+  diagnosticTestId: from.diagnosticTestId ?? null,
+  name: from.name,
+  price: from.price ?? null,
+  preparation: null,
+  notes: from.notes ?? "",
+})
+const testFromCatalog = (test: IDiagnosticTest): TestDraft => ({
+  key: nextKey++,
+  diagnosticTestId: test.id,
+  name: test.name,
+  price: test.price,
+  preparation: test.preparation,
+  notes: "",
+})
 
 const DURATIONS = ["3 days", "5 days", "7 days", "10 days", "14 days", "1 month", "3 months", "Continue"]
-const COMMON_TESTS = [
-  "Complete Blood Count (CBC)", "Fasting Blood Sugar (FBS)", "Random Blood Sugar (RBS)", "HbA1c", "Lipid Profile",
-  "Serum Creatinine", "SGPT (ALT)", "TSH", "Urine R/E", "Chest X-ray (P/A view)", "ECG", "Echocardiogram",
-  "Ultrasonography of Whole Abdomen", "Serum Electrolytes", "CRP",
-]
 
 const toDateInput = (value?: string | Date | null) => {
   if (!value) return ""
@@ -95,7 +110,7 @@ const PrescriptionFormDialog = ({ open, onOpenChange, appointmentId, patientName
     setPrevKey(key)
     setErrors({})
     setMedicines(prescription ? (prescription.medicines ?? []).map((m) => newMedicine(m)) : [newMedicine()])
-    setTests((prescription?.tests ?? []).map((t) => newTest(t)))
+    setTests((prescription?.tests ?? []).map(testFromPrescription))
     setAdvice(prescription?.instructions ?? "")
     setFollowUpDate(toDateInput(prescription?.followUpDate))
   }
@@ -105,9 +120,18 @@ const PrescriptionFormDialog = ({ open, onOpenChange, appointmentId, patientName
   const updateTest = (rowKey: number, patch: Partial<TestDraft>) =>
     setTests((list) => list.map((t) => (t.key === rowKey ? { ...t, ...patch } : t)))
 
+  // The clinic's test catalog (active tests only for doctors).
+  const catalogQuery = useQuery({
+    queryKey: ["diagnostic-tests", "catalog"],
+    queryFn: () => getDiagnosticTests(),
+    enabled: open,
+    staleTime: 60_000,
+  })
+  const catalog = catalogQuery.data?.data ?? []
+
   // Rows the doctor added but left completely empty are ignored.
   const filledMedicines = medicines.filter((m) => m.name.trim() || m.dosage.trim() || m.duration.trim() || m.notes.trim())
-  const filledTests = tests.filter((t) => t.name.trim() || t.notes.trim())
+  const testsTotal = tests.reduce((sum, t) => sum + (t.diagnosticTestId ? (t.price ?? 0) : 0), 0)
 
   const { mutateAsync, isPending } = useMutation({
     mutationFn: async () => {
@@ -126,7 +150,9 @@ const PrescriptionFormDialog = ({ open, onOpenChange, appointmentId, patientName
           duration: blankToNull(m.duration),
           notes: blankToNull(m.notes),
         })),
-        tests: filledTests.map((t) => ({ name: t.name.trim(), notes: blankToNull(t.notes) })),
+        tests: tests
+          .filter((t) => t.diagnosticTestId)
+          .map((t) => ({ diagnosticTestId: t.diagnosticTestId!, notes: blankToNull(t.notes) })),
       }
       if (isEdit && prescription) return updatePrescriptionAction(prescription.id, payload)
       return createPrescriptionAction({ appointmentId: appointmentId!, ...payload })
@@ -140,12 +166,12 @@ const PrescriptionFormDialog = ({ open, onOpenChange, appointmentId, patientName
       if (!m.name.trim()) medicineErrors[m.key] = "Enter the medicine name"
     })
     const testErrors: Record<number, string> = {}
-    filledTests.forEach((t) => {
-      if (!t.name.trim()) testErrors[t.key] = "Enter the test name"
+    tests.forEach((t) => {
+      if (!t.diagnosticTestId) testErrors[t.key] = "This test isn't in the catalog. Remove it and pick the matching test from the list."
     })
     if (Object.keys(medicineErrors).length) next.medicines = medicineErrors
     if (Object.keys(testErrors).length) next.tests = testErrors
-    if (!filledMedicines.length && !filledTests.length && !advice.trim()) next.form = "Add at least one medicine, test or advice."
+    if (!filledMedicines.length && !tests.length && !advice.trim()) next.form = "Add at least one medicine, test or advice."
     if (!isEdit && !followUpDate) next.followUp = "Pick a follow-up date"
     setErrors(next)
     return Object.keys(next).length === 0
@@ -276,62 +302,74 @@ const PrescriptionFormDialog = ({ open, onOpenChange, appointmentId, patientName
               </datalist>
             </section>
 
-            {/* Tests */}
+            {/* Tests: picked from the admin's catalog */}
             <section className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="flex items-center gap-2 text-sm font-semibold">
                   <FlaskConical className="size-4 text-primary" /> Tests
-                  <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">{filledTests.length}</span>
+                  <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">{tests.length}</span>
                 </h3>
-                <Button type="button" size="sm" variant="outline" onClick={() => setTests((list) => [...list, newTest()])}>
-                  <Plus className="size-4" /> Add test
-                </Button>
+                {testsTotal > 0 && (
+                  <p className="text-xs text-muted-foreground">
+                    Patient pays <span className="font-semibold text-foreground">{formatCurrency(testsTotal)}</span>
+                  </p>
+                )}
               </div>
 
-              {tests.length === 0 && (
-                <p className="rounded-lg border border-dashed p-4 text-center text-sm text-muted-foreground">No tests ordered.</p>
+              {tests.length > 0 && (
+                <ul className="space-y-2">
+                  {tests.map((t, index) => {
+                    const testError = errors.tests?.[t.key]
+                    return (
+                      <li key={t.key} className={cn("rounded-xl border p-3", testError && "border-destructive/60")}>
+                        <div className="flex items-start gap-2">
+                          <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+                            {index + 1}
+                          </span>
+                          <div className="min-w-0 flex-1 space-y-2">
+                            <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                              <p className="font-medium">{t.name}</p>
+                              {t.diagnosticTestId && t.price !== null && (
+                                <p className="text-sm tabular-nums text-muted-foreground">{formatCurrency(t.price)}</p>
+                              )}
+                            </div>
+                            {testError ? (
+                              <p role="alert" className="flex items-start gap-1.5 text-xs text-destructive">
+                                <AlertTriangle className="mt-0.5 size-3.5 shrink-0" /> {testError}
+                              </p>
+                            ) : (
+                              <Input
+                                aria-label={`${t.name}: note`}
+                                placeholder={t.preparation ? `Note (optional). Default: ${t.preparation}` : "Note (optional), e.g. morning sample"}
+                                value={t.notes}
+                                maxLength={200}
+                                onChange={(event) => updateTest(t.key, { notes: event.target.value })}
+                              />
+                            )}
+                          </div>
+                          <Button
+                            type="button"
+                            size="icon"
+                            variant="ghost"
+                            aria-label={`Remove ${t.name}`}
+                            onClick={() => setTests((list) => list.filter((item) => item.key !== t.key))}
+                          >
+                            <Trash2 className="size-4" />
+                          </Button>
+                        </div>
+                      </li>
+                    )
+                  })}
+                </ul>
               )}
 
-              {tests.map((t, index) => {
-                const nameError = errors.tests?.[t.key]
-                return (
-                  <div key={t.key} className="flex items-start gap-2">
-                    <div className="grid flex-1 gap-2 sm:grid-cols-2">
-                      <div>
-                        <Input
-                          aria-label={`Test ${index + 1} name`}
-                          placeholder="Test name, e.g. CBC"
-                          list="prescription-tests"
-                          value={t.name}
-                          maxLength={120}
-                          aria-invalid={!!nameError}
-                          onChange={(event) => updateTest(t.key, { name: event.target.value })}
-                        />
-                        {nameError && <p role="alert" className="mt-1 text-xs text-destructive">{nameError}</p>}
-                      </div>
-                      <Input
-                        aria-label={`Test ${index + 1} note`}
-                        placeholder="Note (optional), e.g. fasting 10–12 hours"
-                        value={t.notes}
-                        maxLength={200}
-                        onChange={(event) => updateTest(t.key, { notes: event.target.value })}
-                      />
-                    </div>
-                    <Button
-                      type="button"
-                      size="icon"
-                      variant="ghost"
-                      aria-label={`Remove test ${index + 1}`}
-                      onClick={() => setTests((list) => list.filter((item) => item.key !== t.key))}
-                    >
-                      <Trash2 className="size-4" />
-                    </Button>
-                  </div>
-                )
-              })}
-              <datalist id="prescription-tests">
-                {COMMON_TESTS.map((name) => <option key={name} value={name} />)}
-              </datalist>
+              <DiagnosticTestPicker
+                catalog={catalog}
+                selectedIds={tests.map((t) => t.diagnosticTestId).filter((id): id is string => !!id)}
+                onSelect={(test) => setTests((list) => [...list, testFromCatalog(test)])}
+                isLoading={catalogQuery.isLoading}
+                error={!!catalogQuery.error}
+              />
             </section>
 
             <FormTextarea

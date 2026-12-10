@@ -24,12 +24,13 @@ import {
   CheckCheck,
   CreditCard,
   FileText,
+  FlaskConical,
   Loader2,
+  type LucideIcon,
   RotateCcw,
   Star,
   Stethoscope,
   X,
-  type LucideIcon,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
@@ -49,6 +50,7 @@ const TYPE_ICON: Record<NotificationType, LucideIcon> = {
   REMINDER: AlarmClock,
   PRESCRIPTION: FileText,
   REVIEW: Star,
+  DIAGNOSTIC: FlaskConical,
   SYSTEM: Bell,
 }
 

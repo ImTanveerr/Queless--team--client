@@ -7,6 +7,7 @@ export type NotificationType =
   | "REMINDER"
   | "PRESCRIPTION"
   | "REVIEW"
+  | "DIAGNOSTIC"
   | "SYSTEM"
 
 export type NotificationLevel = "INFO" | "SUCCESS" | "WARNING" | "ERROR"

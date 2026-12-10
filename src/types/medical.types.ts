@@ -39,6 +39,20 @@ export interface IPrescriptionTest {
   id?: string;
   name: string;
   notes?: string | null;
+  /** The catalog test it was picked from (null on older free-text tests). */
+  diagnosticTestId?: string | null;
+  /** Price when prescribed. */
+  price?: number | null;
+  /** Lab progress; a report opens at /api/test-reports/[id]. */
+  status?: "ORDERED" | "SAMPLE_COLLECTED" | "REPORT_READY";
+  reportUrl?: string | null;
+  reportReadyAt?: string | null;
+}
+
+/** What the doctor sends: a catalog test and an optional note. */
+export interface IPrescribedTestInput {
+  diagnosticTestId: string;
+  notes?: string | null;
 }
 
 export interface IPrescription {
@@ -64,14 +78,14 @@ export interface ICreatePrescriptionPayload {
   instructions?: string | null;
   followUpDate?: string;
   medicines: IPrescriptionMedicine[];
-  tests: IPrescriptionTest[];
+  tests: IPrescribedTestInput[];
 }
 
 export interface IUpdatePrescriptionPayload {
   instructions?: string | null;
   followUpDate?: string;
   medicines?: IPrescriptionMedicine[];
-  tests?: IPrescriptionTest[];
+  tests?: IPrescribedTestInput[];
 }
 
 export interface IReview {

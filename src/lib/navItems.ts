@@ -133,6 +133,11 @@ export const adminNavItems: NavSection[] = [
                 icon: "FileText",
             },
             {
+                title: "Diagnostic Tests",
+                href: "/admin/dashboard/diagnostics-management",
+                icon: "FlaskConical",
+            },
+            {
                 title: "Reviews",
                 href: "/admin/dashboard/reviews-management",
                 icon: "Star",
@@ -164,6 +169,11 @@ export const patientNavItems: NavSection[] = [
                 title: "My Prescriptions",
                 href: "/dashboard/my-prescriptions",
                 icon: "FileText",
+            },
+            {
+                title: "Diagnostic Tests",
+                href: "/dashboard/diagnostics",
+                icon: "FlaskConical",
             },
             {
                 title: "Health Records",
