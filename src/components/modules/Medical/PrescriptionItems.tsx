@@ -58,13 +58,13 @@ const PrescriptionItems = ({ prescription }: { prescription: IPrescription }) =>
                         </span>
                       ))
                     ) : (
-                      <Badge variant="outline" className="text-amber-700">When needed</Badge>
+                      <Badge variant="outline" className="text-amber-700 dark:text-amber-300">When needed</Badge>
                     )}
                     <Badge
                       variant="outline"
                       className={cn(
                         "border-transparent",
-                        m.mealTiming === "BEFORE_MEAL" ? "bg-amber-100 text-amber-800" : "bg-emerald-50 text-emerald-800",
+                        m.mealTiming === "BEFORE_MEAL" ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200" : "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200",
                       )}
                     >
                       {m.mealTiming === "BEFORE_MEAL" ? "Before meal" : "After meal"}

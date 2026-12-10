@@ -124,7 +124,7 @@ export const NextVisitCard = ({ appointment }: { appointment?: IProfileAppointme
             </div>
           </div>
           {appointment.paymentStatus === "UNPAID" && (
-            <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800">Payment due before your visit.</p>
+            <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-950 dark:text-amber-200">Payment due before your visit.</p>
           )}
           <Button asChild variant="ghost" size="sm" className="w-full justify-between">
             <Link href="/dashboard/my-appointments">All appointments <ArrowRight className="h-4 w-4" /></Link>
@@ -195,9 +195,9 @@ export const HealthSummaryCard = ({ me }: { me: IMe }) => {
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="mr-1 text-xs text-muted-foreground">Conditions:</span>
               {conditions.length ? (
-                conditions.map((c) => <span key={c} className="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700">{c}</span>)
+                conditions.map((c) => <span key={c} className="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700 dark:bg-rose-950 dark:text-rose-300">{c}</span>)
               ) : (
-                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">None reported</span>
+                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">None reported</span>
               )}
             </div>
             <p className="text-xs text-muted-foreground">{me.patient?.medicalReports?.length ?? 0} medical report(s) on file</p>
@@ -228,7 +228,7 @@ export const ProfessionalCard = ({ me }: { me: IMe }) => {
         {specialties && specialties.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {specialties.map((title) => (
-              <span key={title} className="flex items-center gap-1 rounded-full bg-teal-50 px-3 py-1 text-xs font-medium text-teal-700">
+              <span key={title} className="flex items-center gap-1 rounded-full bg-teal-50 px-3 py-1 text-xs font-medium text-teal-700 dark:bg-teal-950 dark:text-teal-300">
                 <Stethoscope className="h-3 w-3" /> {title}
               </span>
             ))}

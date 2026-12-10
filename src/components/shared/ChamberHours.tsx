@@ -28,7 +28,7 @@ export const WeekStrip = ({ slots, className }: { slots: IAvailabilitySlot[]; cl
             title={`${day.label}${active ? " — in chamber" : ""}`}
             className={cn(
               "flex h-8 items-center justify-center rounded-lg text-[11px] font-semibold",
-              active ? "bg-teal-600 text-white" : "bg-slate-100 text-slate-400",
+              active ? "bg-teal-700 text-white" : "bg-muted text-muted-foreground",
             )}
           >
             <span aria-hidden="true">{day.short.slice(0, 2)}</span>
@@ -49,11 +49,11 @@ export const ChamberHours = ({ slots, maxRows = 3 }: { slots: IAvailabilitySlot[
       <ul className="mt-3 space-y-1">
         {groups.slice(0, maxRows).map((group) => (
           <li key={group.range} className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
-            <span className="whitespace-nowrap font-medium text-slate-900">{group.days.join(", ")}</span>
-            <span className="whitespace-nowrap text-slate-500">{group.range}</span>
+            <span className="whitespace-nowrap font-medium text-foreground">{group.days.join(", ")}</span>
+            <span className="whitespace-nowrap text-muted-foreground">{group.range}</span>
           </li>
         ))}
-        {groups.length > maxRows && <li className="text-xs text-slate-400">+{groups.length - maxRows} more</li>}
+        {groups.length > maxRows && <li className="text-xs text-muted-foreground">+{groups.length - maxRows} more</li>}
       </ul>
     </div>
   )

@@ -27,16 +27,16 @@ export const DashboardGreeting = ({
   subtitle: string
   action?: React.ReactNode
 }) => (
-  <section className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-teal-50 via-white to-cyan-50 p-5 ring-1 ring-teal-100 sm:p-7">
-    <div className="pointer-events-none absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-teal-200/40 blur-3xl" aria-hidden="true" />
+  <section className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-teal-50 via-white to-cyan-50 p-5 ring-1 ring-teal-100 sm:p-7 dark:from-teal-950/70 dark:via-card dark:to-cyan-950/50 dark:ring-teal-900">
+    <div className="pointer-events-none absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-teal-200/40 blur-3xl dark:bg-teal-500/10" aria-hidden="true" />
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">{dateLabel}</p>
-        <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-300">{dateLabel}</p>
+        <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           {greeting}
-          {name ? <span className="text-teal-700">, {name}</span> : null}
+          {name ? <span className="text-teal-700 dark:text-teal-300">, {name}</span> : null}
         </h1>
-        <p className="mt-1 text-sm text-slate-600 sm:text-base">{subtitle}</p>
+        <p className="mt-1 text-sm text-muted-foreground sm:text-base">{subtitle}</p>
       </div>
       {action && <div className="flex shrink-0 flex-wrap gap-2 [&>*]:flex-1 sm:[&>*]:flex-none">{action}</div>}
     </div>
@@ -46,12 +46,12 @@ export const DashboardGreeting = ({
 // ------------------------------------------------------------------ KPI tiles
 
 const TONES = {
-  teal: "bg-teal-50 text-teal-700",
-  cyan: "bg-cyan-50 text-cyan-700",
-  amber: "bg-amber-50 text-amber-700",
-  violet: "bg-violet-50 text-violet-700",
-  rose: "bg-rose-50 text-rose-700",
-  emerald: "bg-emerald-50 text-emerald-700",
+  teal: "bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300",
+  cyan: "bg-cyan-50 text-cyan-700 dark:bg-cyan-950 dark:text-cyan-300",
+  amber: "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
+  violet: "bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300",
+  rose: "bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300",
+  emerald: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
 } as const
 
 export type Tone = keyof typeof TONES
@@ -86,7 +86,7 @@ export const Kpi = ({
   const className =
     "block min-w-0 rounded-2xl border border-border/70 bg-card p-3.5 shadow-[0_1px_2px_0_rgb(15_23_42/0.04)] sm:p-5"
   return href ? (
-    <Link href={href} className={cn(className, "transition-colors hover:border-teal-300 focus-visible:outline-2 focus-visible:outline-ring")}>
+    <Link href={href} className={cn(className, "transition-colors hover:border-teal-300 dark:hover:border-teal-700 focus-visible:outline-2 focus-visible:outline-ring")}>
       {body}
     </Link>
   ) : (
@@ -122,7 +122,7 @@ export const Panel = ({
         {description && <CardDescription>{description}</CardDescription>}
       </div>
       {action && (
-        <Button asChild variant="ghost" size="sm" className="-mr-2 shrink-0 text-teal-700">
+        <Button asChild variant="ghost" size="sm" className="-mr-2 shrink-0 text-teal-700 dark:text-teal-300">
           <Link href={action.href}>
             {action.label} <ArrowRight className="h-4 w-4" />
           </Link>
@@ -158,7 +158,7 @@ const initials = (name?: string | null) =>
 export const PersonAvatar = ({ name, photo, className }: { name?: string | null; photo?: string | null; className?: string }) => (
   <Avatar className={cn("h-9 w-9", className)}>
     <AvatarImage src={photo ?? undefined} alt="" className="object-cover" />
-    <AvatarFallback className="bg-teal-100 text-xs font-semibold text-teal-700">{initials(name)}</AvatarFallback>
+    <AvatarFallback className="bg-teal-100 text-xs font-semibold text-teal-700 dark:bg-teal-950 dark:text-teal-300">{initials(name)}</AvatarFallback>
   </Avatar>
 )
 
@@ -175,7 +175,7 @@ export const AppointmentRow = ({
   const person = show === "doctor" ? appointment.doctor : appointment.patient
   return (
     <li className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-      <span className="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100">
+      <span className="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100 dark:bg-teal-950 dark:text-teal-300 dark:ring-teal-900">
         <span className="text-[8px] font-semibold uppercase leading-none tracking-wide opacity-70">No.</span>
         <span className="text-sm font-bold leading-tight tabular-nums">{appointment.tokenNumber ?? "—"}</span>
       </span>
@@ -192,7 +192,7 @@ export const AppointmentRow = ({
             ? formatClinicTime(appointment.expectedTime)
             : `${formatClinicDate(appointment.expectedTime)} · ${formatClinicTime(appointment.expectedTime)}`}
           {appointment.paymentStatus === "UNPAID" && appointment.status !== "CANCELED" && (
-            <span className="text-amber-700"> · Unpaid</span>
+            <span className="text-amber-700 dark:text-amber-300"> · Unpaid</span>
           )}
         </p>
       </div>

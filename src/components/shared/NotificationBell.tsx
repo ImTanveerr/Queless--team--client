@@ -55,10 +55,10 @@ const TYPE_ICON: Record<NotificationType, LucideIcon> = {
 }
 
 const LEVEL_STYLE: Record<NotificationLevel, string> = {
-  INFO: "bg-teal-50 text-teal-700",
-  SUCCESS: "bg-emerald-50 text-emerald-700",
-  WARNING: "bg-amber-50 text-amber-700",
-  ERROR: "bg-rose-50 text-rose-700",
+  INFO: "bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300",
+  SUCCESS: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
+  WARNING: "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
+  ERROR: "bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300",
 }
 
 const unwrap = <T,>(response: { success: boolean; message?: string; data?: T | null }) => {
@@ -100,7 +100,7 @@ const NotificationItem = ({
         onClick={() => onOpen(notification)}
         className={cn(
           "flex w-full gap-3 px-4 py-3 pr-10 text-left transition-colors hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none",
-          !notification.isRead && "bg-teal-50/40",
+          !notification.isRead && "bg-teal-50/40 dark:bg-teal-950/40",
         )}
       >
         <span className={cn("mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl", LEVEL_STYLE[notification.level])}>
@@ -248,7 +248,7 @@ const NotificationBell = ({ className }: { className?: string }) => {
             <p className="font-semibold">Notifications</p>
             <p className="text-xs text-muted-foreground">{unreadCount ? `${unreadCount} unread` : "You're all caught up"}</p>
           </div>
-          <Button variant="ghost" size="sm" className="h-8 text-teal-700" onClick={handleMarkAll} disabled={!unreadCount}>
+          <Button variant="ghost" size="sm" className="h-8 text-teal-700 dark:text-teal-300" onClick={handleMarkAll} disabled={!unreadCount}>
             <CheckCheck className="h-4 w-4" /> Mark all read
           </Button>
         </div>
