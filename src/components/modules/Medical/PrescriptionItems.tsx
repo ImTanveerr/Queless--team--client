@@ -1,3 +1,4 @@
+import { LabReportLink, LabTestStatusBadge } from "@/components/shared/LabTestStatus"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import { type IPrescription, type IPrescriptionMedicine } from "@/types/medical.types"
@@ -87,6 +88,12 @@ const PrescriptionItems = ({ prescription }: { prescription: IPrescription }) =>
               <li key={t.id ?? index} className="rounded-lg border p-2.5">
                 <p className="text-sm font-medium">{t.name}</p>
                 {t.notes && <p className="text-xs text-muted-foreground">{t.notes}</p>}
+                {t.id && t.diagnosticTestId && (
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <LabTestStatusBadge status={t.status} />
+                    {t.reportUrl && <LabReportLink testId={t.id} />}
+                  </div>
+                )}
               </li>
             ))}
           </ul>
