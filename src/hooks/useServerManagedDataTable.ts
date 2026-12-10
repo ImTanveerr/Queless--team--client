@@ -2,7 +2,7 @@
 
 import { PaginationState, SortingState } from "@tanstack/react-table";
 import { ReadonlyURLSearchParams, usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
+import { useCallback, useMemo, useState, useTransition } from "react";
 
 interface UseServerManagedDataTableParams {
   searchParams: ReadonlyURLSearchParams;
@@ -70,13 +70,19 @@ export const useServerManagedDataTable = ({
   const [optimisticSortingState, setOptimisticSortingState] = useState<SortingState>(sortingStateFromUrl);
   const [optimisticPaginationState, setOptimisticPaginationState] = useState<PaginationState>(paginationStateFromUrl);
 
-  useEffect(() => {
+  // When the URL changes (back/forward, or our own navigation landing), reset the optimistic state
+  // to match it. Done during render, which React recommends over an effect for derived state.
+  const [syncedSorting, setSyncedSorting] = useState(sortingStateFromUrl);
+  if (syncedSorting !== sortingStateFromUrl) {
+    setSyncedSorting(sortingStateFromUrl);
     setOptimisticSortingState(sortingStateFromUrl);
-  }, [sortingStateFromUrl]);
+  }
 
-  useEffect(() => {
+  const [syncedPagination, setSyncedPagination] = useState(paginationStateFromUrl);
+  if (syncedPagination !== paginationStateFromUrl) {
+    setSyncedPagination(paginationStateFromUrl);
     setOptimisticPaginationState(paginationStateFromUrl);
-  }, [paginationStateFromUrl]);
+  }
 
   const updateUrlAndRefresh = useCallback((params: URLSearchParams) => {
     const nextQuery = params.toString();
