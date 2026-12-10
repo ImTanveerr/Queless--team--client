@@ -18,7 +18,8 @@ import { getMyPrescriptions } from "@/services/medical.services"
 import { type IAppointment } from "@/types/appointment.types"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { addDays, format, parseISO } from "date-fns"
-import { CheckCircle2, ChevronLeft, ChevronRight, FilePlus2, Loader2, Mail, Phone, Play, XCircle } from "lucide-react"
+import { CheckCircle2, ChevronLeft, ChevronRight, FilePlus2, Loader2, Mail, MonitorPlay, Phone, Play, XCircle } from "lucide-react"
+import Link from "next/link"
 import { useMemo, useState } from "react"
 import { toast } from "sonner"
 
@@ -56,6 +57,8 @@ const DoctorPatientQueue = () => {
     [prescriptionsResponse],
   )
 
+  // For the public waiting-room screen link (every appointment in this list is the doctor's own).
+  const myDoctorId = response?.data?.find((a) => a.doctorId)?.doctorId
   const todayKey = now ? format(now, DAY_KEY) : null
   const selectedDay = pickedDay ?? todayKey
 
@@ -119,6 +122,16 @@ const DoctorPatientQueue = () => {
       <PageHeader
         title="Patient Queue"
         description="Who's coming and when, by session and serial. Start, complete or cancel each visit as you go."
+        action={
+          myDoctorId ? (
+            <Button asChild variant="outline">
+              <Link href={`/queue/${myDoctorId}`} target="_blank">
+                <MonitorPlay className="h-4 w-4" />
+                Waiting-room screen
+              </Link>
+            </Button>
+          ) : undefined
+        }
       />
 
       {/* Day picker */}

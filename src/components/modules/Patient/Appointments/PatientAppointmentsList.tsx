@@ -7,7 +7,8 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { formatClinicDate, formatClinicDateTime, formatClinicTime } from "@/lib/clinicTime"
+import MyQueuePosition from "@/components/modules/Queue/MyQueuePosition"
+import { clinicDateKey, formatClinicDate, formatClinicDateTime, formatClinicTime } from "@/lib/clinicTime"
 import { formatCurrency } from "@/lib/format"
 import { cn } from "@/lib/utils"
 import { changeAppointmentStatusAction } from "@/services/appointment.services"
@@ -46,6 +47,13 @@ const AppointmentCard = ({
   const canPay = isUpcoming && isActive && appointment.paymentStatus === "UNPAID"
   const canCancel = isUpcoming && appointment.status === "SCHEDULED"
   const fee = appointment.payment?.amount ?? appointment.doctor?.appointmentFee
+  const now = useNow()
+  const doctorId = appointment.doctorId || appointment.doctor?.id
+  // Live position only for today's visits that haven't finished (now is 0 until hydrated).
+  const showLiveQueue =
+    Boolean(now && doctorId && appointment.tokenNumber && appointment.sessionStart) &&
+    (appointment.status === "SCHEDULED" || appointment.status === "INPROGRESS") &&
+    clinicDateKey(appointment.sessionStart) === clinicDateKey(new Date(now))
 
   return (
     <Card className={cn("gap-4", !isActive && "opacity-75")}>
@@ -70,6 +78,11 @@ const AppointmentCard = ({
       </CardHeader>
 
       <CardContent className="grid gap-3 sm:grid-cols-2">
+        {showLiveQueue && (
+          <div className="sm:col-span-2">
+            <MyQueuePosition doctorId={doctorId!} serial={appointment.tokenNumber!} sessionStart={appointment.sessionStart!} />
+          </div>
+        )}
         <div className="rounded-xl border bg-muted/30 p-3 text-sm">
           <p className="mb-1 flex items-center gap-1.5 text-xs text-muted-foreground">
             <CalendarClock className="size-3.5" /> Expected at
