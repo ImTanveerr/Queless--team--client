@@ -48,7 +48,7 @@ const PublicFooter = () => (
 
       {COLUMNS.map((column) => (
         <div key={column.title}>
-          <h3 className="mb-4 text-sm font-semibold text-white">{column.title}</h3>
+          <h2 className="mb-4 text-sm font-semibold text-white">{column.title}</h2>
           <ul className="space-y-2.5">
             {column.links.map((link) => (
               <li key={link.label}>
@@ -63,7 +63,7 @@ const PublicFooter = () => (
     </div>
 
     <div className="border-t border-white/10">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:px-6 lg:px-8">
         <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
         <p>Not for medical emergencies — call 999 in an emergency.</p>
       </div>

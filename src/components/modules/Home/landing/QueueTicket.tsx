@@ -16,7 +16,7 @@ const QueueTicket = ({ className }: { className?: string }) => (
       <div className="rounded-t-3xl bg-white px-5 pb-6 pt-6 text-slate-900 shadow-2xl sm:px-7 sm:pt-7">
         <div className="flex items-start justify-between">
           <div>
-            <p className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400 sm:text-[11px] sm:tracking-[0.2em]">{BRAND.name} · Serial</p>
+            <p className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-500 sm:text-[11px] sm:tracking-[0.2em]">{BRAND.name} · Serial</p>
             <p className="mt-1 font-mono text-6xl font-bold leading-none tracking-tight text-slate-900 sm:text-7xl">
               #07
             </p>
@@ -26,15 +26,15 @@ const QueueTicket = ({ className }: { className?: string }) => (
 
         <dl className="mt-6 grid grid-cols-2 gap-4 text-sm">
           <div>
-            <dt className="text-xs text-slate-400">Expected at</dt>
+            <dt className="text-xs text-slate-500">Expected at</dt>
             <dd className="text-base font-semibold sm:text-lg">6:40 PM</dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-400">Session</dt>
+            <dt className="text-xs text-slate-500">Session</dt>
             <dd className="text-base font-semibold sm:text-lg">Sat 6–9 PM</dd>
           </div>
           <div className="col-span-2">
-            <dt className="text-xs text-slate-400">Doctor</dt>
+            <dt className="text-xs text-slate-500">Doctor</dt>
             <dd className="font-semibold">Cardiology · Evening chamber</dd>
           </div>
         </dl>
@@ -53,7 +53,7 @@ const QueueTicket = ({ className }: { className?: string }) => (
           <span className="text-slate-500">
             Now serving <strong className="font-mono text-slate-900">#05</strong>
           </span>
-          <span className="font-semibold text-teal-600">2 ahead of you</span>
+          <span className="font-semibold text-teal-700">2 ahead of you</span>
         </div>
         <div className="mt-2.5 flex gap-1.5">
           {Array.from({ length: 9 }, (_, i) => i + 1).map((n) => (
@@ -70,7 +70,7 @@ const QueueTicket = ({ className }: { className?: string }) => (
             />
           ))}
         </div>
-        <p className="mt-4 flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-3 text-sm font-medium text-white">
+        <p className="mt-4 flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-medium text-white">
           <MapPin className="h-4 w-4 text-teal-100" />
           Arrive by 6:30 PM — skip the waiting room
         </p>

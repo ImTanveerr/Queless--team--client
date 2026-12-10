@@ -17,7 +17,7 @@ const BrandPanel = () => (
     <div className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-cyan-300/10 blur-3xl" aria-hidden="true" />
     <p className="relative text-sm font-semibold uppercase tracking-widest text-teal-200">{BRAND.name}</p>
     <div className="relative space-y-6">
-      <h2 className="text-3xl font-bold leading-tight tracking-tight">{BRAND.tagline}.</h2>
+      <p className="text-3xl font-bold leading-tight tracking-tight">{BRAND.tagline}.</p>
       <ul className="space-y-4">
         {HIGHLIGHTS.map(({ icon: Icon, text }) => (
           <li key={text} className="flex items-start gap-3 text-sm text-teal-50/90">
@@ -80,7 +80,9 @@ const AuthShell = ({ icon: Icon, title, description, children, footer, steps }: 
         )}
 
         <div className="space-y-1.5">
-          <CardTitle className="text-2xl font-bold">{title}</CardTitle>
+          <CardTitle className="text-2xl font-bold">
+            <h1>{title}</h1>
+          </CardTitle>
           <CardDescription>{description}</CardDescription>
         </div>
       </CardHeader>

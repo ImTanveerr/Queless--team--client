@@ -352,11 +352,11 @@ const DoctorsList = ({
                     </Avatar>
 
                     <div className="min-w-0 flex-1 space-y-0.5">
-                      <h3 className="truncate text-base font-semibold">
+                      <h2 className="truncate text-base font-semibold">
                         <Link href={`/consultation/doctor/${doctor.id}`} className="hover:text-primary">
                           {doctor.name}
                         </Link>
-                      </h3>
+                      </h2>
                       <p className="truncate text-sm text-muted-foreground">{doctor.designation || "Doctor"}</p>
                       <p className="flex items-center gap-1 truncate text-xs text-muted-foreground">
                         <MapPin className="size-3 shrink-0" />

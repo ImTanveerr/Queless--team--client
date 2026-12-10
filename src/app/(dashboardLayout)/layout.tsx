@@ -9,7 +9,7 @@ const RootDashboardLayout = async ({ children }: { children: React.ReactNode }) 
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <DashboardNavbar />
-        <main className="flex-1 overflow-y-auto">
+        <main id="main-content" tabIndex={-1} className="flex-1 overflow-y-auto outline-none">
           <div className="mx-auto w-full max-w-7xl px-4 py-6 md:px-8 md:py-8">{children}</div>
         </main>
       </div>

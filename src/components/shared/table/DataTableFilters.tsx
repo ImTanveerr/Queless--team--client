@@ -189,7 +189,7 @@ const SingleSelectFilterControl = ({
           onFilterChange(filter.id, nextValue === "all" ? undefined : nextValue);
         }}
       >
-        <SelectTrigger disabled={isLoading}>
+        <SelectTrigger disabled={isLoading} aria-label={filter.label}>
           <SelectValue placeholder={filter.label} />
         </SelectTrigger>
         <SelectContent>
@@ -249,6 +249,7 @@ const RangeFilterControl = ({
                 }));
               }}
               placeholder="0"
+              aria-label={`${filter.label}: ${RANGE_OPERATOR_LABEL[operator]}`}
               disabled={isLoading}
             />
           </div>

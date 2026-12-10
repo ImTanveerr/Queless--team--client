@@ -53,7 +53,7 @@ const PublicNavbarContent = ({ dashboardHref }: PublicNavbarContentProps) => {
                 href={link.href}
                 className={cn(
                   "rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
-                  isActive(link.href) ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                  isActive(link.href) ? "bg-primary/10 text-teal-800" : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
                 {link.label}
@@ -106,7 +106,7 @@ const PublicNavbarContent = ({ dashboardHref }: PublicNavbarContentProps) => {
                     onClick={() => setOpen(false)}
                     className={cn(
                       "block rounded-lg px-3 py-2.5 text-sm font-medium",
-                      isActive(link.href) ? "bg-primary/10 text-primary" : "hover:bg-muted",
+                      isActive(link.href) ? "bg-primary/10 text-teal-800" : "hover:bg-muted",
                     )}
                   >
                     {link.label}

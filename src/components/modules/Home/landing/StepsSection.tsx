@@ -23,7 +23,7 @@ const StepsSection = () => (
     <div className="mx-auto max-w-6xl">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-600">How it works</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-700">How it works</p>
           <h2 id="steps-heading" className="mt-3 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
             Three steps. One serial.
           </h2>
