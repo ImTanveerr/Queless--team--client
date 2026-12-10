@@ -68,7 +68,7 @@ Install these once:
 
 | Tool | Version | Notes |
 | --- | --- | --- |
-| [Node.js](https://nodejs.org) | 20.9 or newer | Required by Next.js 16 and Prisma 7. |
+| [Node.js](https://nodejs.org) | 20.11 or newer | Required by Next.js 16 and Prisma 7 (and for the `--disable-warning` option in `pnpm-workspace.yaml`). |
 | [pnpm](https://pnpm.io/installation) | 10.x | `npm install -g pnpm` |
 | [Bun](https://bun.sh) | latest | Only needed for the frontend's `build` / `start` scripts. |
 | PostgreSQL | 14+ | Local install, Docker, or a hosted database (Neon, Supabase, Prisma Postgres…). |
@@ -216,7 +216,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 | `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:5000/api/v1` | Base URL for every API call. |
 | `JWT_ACCESS_SECRET` | same as backend `ACCESS_TOKEN_SECRET` | Lets the frontend check the login cookie to protect dashboard routes. |
 
-> Never commit `.env` / `.env.local` files or paste real keys into `.env.example`. Both are in `.gitignore`.
+> Never commit `.env` / `.env.local` files or paste real keys into `.env.example`. `.env` files are in `.gitignore`; only `.env.example` is committed.
 
 ---
 

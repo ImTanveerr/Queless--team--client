@@ -165,6 +165,8 @@ const LoginForm = ({ redirectPath, defaultEmail = "" }: LoginFormProps) => {
         disabled={!isReady || isPending || isGooglePending}
         onClick={() => {
           setIsGooglePending(true);
+          // Full-page jump to the backend's Google login (another origin), not a Next.js page.
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination
           window.location.href = `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/login/google`;
         }}
       >
